@@ -5,34 +5,35 @@ Player's will advance thru a ranking system consisting of rank levels 1 to 10 (l
 Each level will assign the player with a new weapon + weapon damage multipliers + a different amount of grenades.
 
 There are three ways to level up.
+
 ### [1]: Meet the required kill threshold.
-Each level has a specific kill-threshold that will result in leveling up when met. The threshold is equal to your current level number.
-For example, assuming you're level 5, you will need 5 non-consecutive kills to progress to level 6.
+> Each level has a specific kill-threshold that will result in leveling up when met. The threshold is equal to your current level number.
+> For example, assuming you're level 5, you will need 5 non-consecutive kills to progress to level 6.
 
 ### [2]: Capture a flag!
-You will level up automatically if you capture a flag.
-If you're progressing to a vehicle-based level and capture a flag, this script will teleport you outside the building
-to prevent you from becoming stuck in a wall or glitching out.
+> You will level up automatically if you capture a flag.
+> If you're progressing to a vehicle-based level and capture a flag, this script will teleport you outside the building
+> to prevent you from becoming stuck in a wall or glitching out.
 
 ### [3]: Survive!
-If you survive for 3 minutes without dying, you will level up automatically (only applies to level's 1 thru 6)
-There is no progression timer for level's 7-10
-In addition to this, if you survive for 2 minutes without dying, you will be rewarded ammo + a random powerup, (camo/overshield)
+> If you survive for 3 minutes without dying, you will level up automatically (only applies to level's 1 thru 6)
+> There is no progression timer for level's 7-10
+> In addition to this, if you survive for 2 minutes without dying, you will be rewarded ammo + a random powerup, (camo/overshield)
 
 ### [!] CAUTION [!]
-Being meeled or committing suicide will result in moving down a Level!
+> Being meeled or committing suicide will result in moving down a Level!
 
 ### ** MELEE **
 All weapons will do four times the normal melee damage.
 
 ### ** FLAG **
-If the flag is dropped, it will automatically respawn after 30 seconds.
-The current flag holder will get a speed boost.
+> If the flag is dropped, it will automatically respawn after 30 seconds.
+> The current flag holder will get a speed boost.
 
-> Large Maps:
-The first person to complete level 10 wins the game.
-Small Maps:
-The first person to complete level 6 wins the game.
+#### Large Maps:
+> The first person to complete level 10 wins the game.
+#### Small Maps:
+> The first person to complete level 6 wins the game.
 
 ### ** STATS SAVING **
 If you lag out, this script will save your previous statistics (on quit) and load them (on join) provided the game you were in hasn't finished.
