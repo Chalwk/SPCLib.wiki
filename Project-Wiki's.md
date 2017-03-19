@@ -19,27 +19,27 @@ If you survive for 3 minutes without dying, you will level up automatically (onl
 There is no progression timer for level's 7-10
 In addition to this, if you survive for 2 minutes without dying, you will be rewarded ammo + a random powerup, (camo/overshield)
 
-[!] CAUTION [!]
+### [!] CAUTION [!]
 Being meeled or committing suicide will result in moving down a Level!
 
-** MELEE **
+### ** MELEE **
 All weapons will do four times the normal melee damage.
 
-** FLAG **
+### ** FLAG **
 If the flag is dropped, it will automatically respawn after 30 seconds.
 The current flag holder will get a speed boost.
 
-Large Maps:
+> Large Maps:
 The first person to complete level 10 wins the game.
 Small Maps:
 The first person to complete level 6 wins the game.
 
-** STATS SAVING **
+### ** STATS SAVING **
 If you lag out, this script will save your previous statistics (on quit) and load them (on join) provided the game you were in hasn't finished.
 For example, assuming you're level 5 and you disconnect from the server, when you re-join you will return to level 5.
 
 # Your overall object: Cap, Kill ,Survive - the option is yours!
---------------------------------------------------------------
+----------------------------------------------------------------
 > Level 1:
 You will receive a Shotgun (w/no ammo) + 6 of each grenade
 Melee someone or blow them up with a grenade. Alternatively, cap a flag, or survive for 3 minutes without dying!
@@ -55,7 +55,7 @@ You will receive a Pistol + 36 bullets in the mag + 2 Frag Grenades + 1 Plasma G
 Your pistol bullets will do NORMAL DAMAGE.
 Grenade Damage will do 4 times normal damage.
 
--->> Level 4:
+> Level 4:
 You will receive a Sniper Rifle + 12 bullets in the mag + 3 Frag Grenades + 1 Plasma Grenade
 Your sniper rifle bullets will do DOUBLE DAMAGE.
 Grenade Damage will do DOUBLE DAMAGE.
