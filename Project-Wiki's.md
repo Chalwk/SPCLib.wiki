@@ -1,28 +1,25 @@
-Welcome to the HALO-SCRIPT-PROJECTS wiki!
-
-
-    #LEVEL UP
+# Halo PC|CE - Lua Scripts for Phasor V2+ and SAPP
     Description:
     This is a progression based game.
     Player's will advance thru a ranking system consisting of rank levels 1 to 10 (large maps) and rank levels 1 to 6 (small maps).
     Each level will assign the player with a new weapon + weapon damage multipliers + a different amount of grenades.
 
     There are three ways to level up.
-    ##[1]: Meet the required kill threshold.
+    [1]: Meet the required kill threshold.
     Each level has a specific kill-threshold that will result in leveling up when met. The threshold is equal to your current level number.
     For example, assuming you're level 5, you will need 5 non-consecutive kills to progress to level 6.
 
-    ##[2]: Capture a flag!
+    [2]: Capture a flag!
     You will level up automatically if you capture a flag.
     If you're progressing to a vehicle-based level and capture a flag, this script will teleport you outside the building
     to prevent you from becoming stuck in a wall or glitching out.
 
-    ##[3]: Survive!
+    [3]: Survive!
     If you survive for 3 minutes without dying, you will level up automatically (only applies to level's 1 thru 6)
     There is no progression timer for level's 7-10
     In addition to this, if you survive for 2 minutes without dying, you will be rewarded ammo + a random powerup, (camo/overshield)
 
-    ###[!] CAUTION [!]
+    [!] CAUTION [!]
     Being meeled or committing suicide will result in moving down a Level!
 
     ** MELEE **
@@ -42,7 +39,7 @@ Welcome to the HALO-SCRIPT-PROJECTS wiki!
     For example, assuming you're level 5 and you disconnect from the server, when you re-join you will return to level 5.
 
     --===========================================================================================================================================================================--
-    #-- Level Information --
+    -- Level Information --
 
     Your overall object: Cap, Kill ,Survive - the option is yours!
     --------------------------------------------------------------
@@ -99,4 +96,4 @@ Welcome to the HALO-SCRIPT-PROJECTS wiki!
     Your Banshee will do NORMAL DAMAGE.
     If you get out of your vehicle you will be assigned a temporary weapon (shotgun by default) + 24 shotgun shells (no grenades)
     Type "/enter me" to re-enter your vehicle.
-    --
+    --===========================================================================================================================================================================--
