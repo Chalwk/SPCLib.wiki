@@ -1,7 +1,3 @@
-# Welcome to the HALO-SCRIPT-PROJECTS wiki!
-
-----
-
 ### Technical notes about SAPPs Map Vote/Map Cycle system.
 
 1). Do not use the `mapvote_add` command in the _init.txt_ file to add map vote options, otherwise, SAPP will add a new entry to the mapvotes.txt file (therefore creating duplicates) every time the server is booted. Instead, add map vote entries (once) directly to _mapvotes.txt_.
