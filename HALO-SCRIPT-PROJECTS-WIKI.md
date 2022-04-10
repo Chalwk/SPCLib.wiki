@@ -41,5 +41,14 @@ local i = rand(1, #t + 1)
 print(t[i])
 
 -- This guarantees that i (1 thru #t) are potential candidates.
+```
 
+### Technical note on SAPP's **write_vector3d()** function:
+Teleporting a vehicle with write_vector3d() can cause glitchy behaviour.
+Solution: (doesn't work 100% of the time):
+- Update the object's position vector as usual, but add a tiny bit of z-velocity. -0.025 should be enough.
+- Unset the no-collision & ignore-physics bits:
+```lua
+write_bit(object + 0x10, 0, 0)
+write_bit(object + 0x10, 5, 0)
 ```
