@@ -39,7 +39,7 @@ As soon as SAPP executes the **mapvote true** command, SAPP will automatically d
 
 _For some reason the maximum number is exclusive._
 
-When defining a maximum number, increment max by one:
+When defining a maximum number, increment it by one:
 For example:
 
 ```lua
