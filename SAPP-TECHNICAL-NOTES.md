@@ -1,21 +1,21 @@
 ### Map vote/map cycle systems:
 
-1). Do not use the `mapvote_add` command in the _init.txt_ file to add map vote options, otherwise, SAPP will add a new entry to the mapvotes.txt file (therefore creating duplicates) every time the server is booted. Instead, add map vote entries (once) directly to _mapvotes.txt_.
+1). Do not use the `mapvote_add` command in the _init.txt_ file to add map vote options, otherwise, SAPP will add a new entry to the _mapvotes.txt_ file (therefore creating duplicates) every time the server is booted. Instead, add map vote entries (once) directly to _mapvotes.txt_.
 
 The map vote format is: **map:variant:name:min:max**
 
-| property | description                                                                                                                        |
-|----------|------------------------------------------------------------------------------------------------------------------------------------|
-| map      | Name of the map                                                                                                                    |
-| variant  | Name of the custom game mode or classic game type<br/>Game modes that contain spaces should be encapsulated in double quotes (""). |
-| name     | User-defined message that appears next to the map vote option at the end of the game.                                                                         |
-| min      | Minimum number of players                                                                                                          |
-| max      | Maximum number of players                                                                                                          |
+| property | description                                                                                                                |
+|----------|----------------------------------------------------------------------------------------------------------------------------|
+| map      | Name of the map                                                                                                            |
+| variant  | Name of the custom game mode or game type<br/>Game modes that contain spaces should be encapsulated in double-quotes (""). |
+| name     | User-defined message that appears next to the map vote option at the end of the game.                                      |
+| min      | Minimum number of players                                                                                                  |
+| max      | Maximum number of players                                                                                                  |
 
 2). SAPPs map vote system will hang for 60 seconds and then select a random map from _mapvotes.txt_ when the server is booted. To prevent SAPP from hanging for 60 seconds, put **max_idle 1** in your init.txt file.
 
-To force the server to always start on a specific map, follow these steps:
-- Open _init.txt_ and paste the following command: **map map_name mode**<br/>
+To force the server to start on a specific map, do the following:
+- Open _init.txt_ and add this command: **map map_name mode**<br/>
 For example: **map ratrace MyCustomCTF**
 
 ----
@@ -73,7 +73,7 @@ This is because get_var(0, '$pn) does not update immediately.
 
 For example:
 ```lua
-function OnLeave(P)
+function OnLeave()
     local n = tonumber(get_var(0, "$pn")) - 1
     print('Total Players: ' .. n)
 end
