@@ -36,10 +36,10 @@ _For some reason the maximum number is exclusive._
 
 When defining a maximum number, increment it by one:
 ```lua
-    local t = {'a', 'b', 'c'}
-    local i = rand(1, #t + 1)
-    print(t[I])
-	--
-	-- guarantees that 'a', 'b', or 'c' are potential candidates.
-	--
+local t = {'a', 'b', 'c'}
+local i = rand(1, #t + 1)
+print(t[I])
+--
+-- guarantees that 'a', 'b', or 'c' are potential candidates.
+--
 ```
