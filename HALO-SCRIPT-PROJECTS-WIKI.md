@@ -55,3 +55,6 @@ write_bit(object + 0x10, 5, 0)
 
 ### Technical note on SAPPs **spawn_object()** function:
 If you're trying to spawn an object with a custom rotation, make sure the rotation property is in radians, not degrees.
+
+### Technical note on 4-weapon assignments using SAPP:
+If you want to assign tertiary and quaternary weapons without them dropping to the ground, you must delay these two assignments by a minimum of 250ms.
