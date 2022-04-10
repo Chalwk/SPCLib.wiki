@@ -44,7 +44,7 @@ print(t[i])
 ```
 
 ### Technical note on SAPP's **write_vector3d()** function:
-Teleporting a vehicle with write_vector3d() can cause glitchy behaviour.
+Teleporting a vehicle with **write_vector3d()** can cause glitchy behaviour.
 Solution: (doesn't work 100% of the time):
 - Update the object's position vector as usual, but add a tiny bit of z-velocity. -0.025 should be enough.
 - Unset the no-collision & ignore-physics bits:
