@@ -1,4 +1,4 @@
-### Technical notes about SAPPs Map Vote/Map Cycle system.
+### Technical notes on SAPPs map vote/map cycle systems:
 
 1). Do not use the `mapvote_add` command in the _init.txt_ file to add map vote options, otherwise, SAPP will add a new entry to the mapvotes.txt file (therefore creating duplicates) every time the server is booted. Instead, add map vote entries (once) directly to _mapvotes.txt_.
 
@@ -32,7 +32,6 @@ As soon as SAPP executes the **mapvote true** command, SAPP will automatically d
 ----
 
 ### Technical note on SAPP's built-in rand() function:
-
 _For some reason the maximum number is exclusive._
 
 When defining a maximum number, increment it by one:
