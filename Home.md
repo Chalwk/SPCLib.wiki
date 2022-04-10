@@ -46,7 +46,7 @@ For example:
     local t = {"a", "b", "c"}
 
     -- gurantees that "a", "b" or "c" are potential candidates for selection.
-    local i = rand(1,#t+1) -- min, max+1
+    local i = rand(1, #t + 1) -- min, max+1
     
     print(t[i])
 ```
