@@ -8,7 +8,7 @@ The map vote format is: **map:variant:name:min:max**
 |----------|------------------------------------------------------------------------------------------------------------------------------------|
 | map      | Name of the map                                                                                                                    |
 | variant  | Name of the custom game mode or classic game type<br/>Game modes that contain spaces should be encapsulated in double quotes (""). |
-| name     | Custom map vote message that appears at the end of a game.                                                                         |
+| name     | User-defined message that appears next to the map vote option at the end of the game.                                                                         |
 | min      | Minimum number of players                                                                                                          |
 | max      | Maximum number of players                                                                                                          |
 
