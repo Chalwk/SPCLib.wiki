@@ -26,8 +26,8 @@ mapvote true
 
 - Open _mapcycle.txt_ and add a single entry in the following format: **map:variant:min:max**.
 
-When SAPP loads these settings from init.txt, the map cycle system will kick in and automatically load the first entry in _mapcycle.txt_.
-As soon as SAPP executes the **mapvote true** command, SAPP will automatically disable the map cycle system; Now the server has loaded on a specific map, and the map vote system will kick in. It's a hacky way around this problem, but it works.
+When SAPP loads these settings from init.txt, the map cycle system will kick in and automatically load the _first _entry in _mapcycle.txt_.
+As soon as SAPP executes the **mapvote true** command, SAPP will automatically disable the map cycle system; Now the server has loaded on a specific map, and the map vote system has kicked in; This is a hacky way around the problem, but it works.
 
 ----
 
