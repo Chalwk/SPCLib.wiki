@@ -1,4 +1,4 @@
-### Technical notes on SAPPs map vote/map cycle systems:
+### Map vote/map cycle systems:
 
 1). Do not use the `mapvote_add` command in the _init.txt_ file to add map vote options, otherwise, SAPP will add a new entry to the mapvotes.txt file (therefore creating duplicates) every time the server is booted. At least that has been my experience. Perhaps I am doing something wrong. Instead, add map vote entries (once) directly to _mapvotes.txt_.
 
@@ -31,7 +31,7 @@ As soon as SAPP executes the **mapvote true** command, SAPP will automatically d
 
 ----
 
-### Technical note on SAPPs built-in rand() function:
+### SAPPs built-in rand() function:
 _For some reason the maximum number is exclusive._
 
 When defining a maximum number, increment it by one:
@@ -43,7 +43,7 @@ print(t[i])
 -- This guarantees that i (1 thru #t) are potential candidates.
 ```
 
-### Technical note on SAPPs **write_vector3d()** function:
+### SAPPs **write_vector3d()** function:
 Teleporting a vehicle with **write_vector3d()** can cause glitchy behaviour.
 Solution: (doesn't work 100% of the time):
 - Update the object's position vector as usual, but add a tiny bit of z-velocity. -0.025 should be enough.
@@ -53,10 +53,10 @@ write_bit(object + 0x10, 0, 0)
 write_bit(object + 0x10, 5, 0)
 ```
 
-### Technical note on SAPPs **spawn_object()** function:
+### SAPPs **spawn_object()** function:
 If you're trying to spawn an object with a custom rotation, make sure the rotation property is in radians, not degrees.
 
-### Technical note on custom spawn systems:
+### Custom spawn systems:
 If you are creating a custom spawn system, update the player's position vector during EVENT_PRESPAWN:
 ```lua
 local r = pR      -- rotation in radians (not degrees)
@@ -73,12 +73,12 @@ write_vector3d(dyn + 0x74, math.cos(r), math.sin(r), 0)
 ```
 
 
-### Technical note on 4-weapon assignments using SAPP:
+### Assigning more than 2 weapons:
 If you want to assign tertiary and quaternary weapons without them dropping to the ground, you must delay these two assignments by a minimum of 250ms.
 See [this script](https://github.com/Chalwk77/HALO-SCRIPT-PROJECTS/blob/master/Miscellaneous/4-weapons%20(example%20script).lua) to learn how.
 
 
-### Technical note on SAPPs **$pn** server variable:
+### SAPPs **$pn** server variable:
 If you're trying to count the number of players online during EVENT_LEAVE with get_var(0, '$pn), you have to manually deduct 1 from n.
 This is because get_var(0, '$pn) does not update immediately.
 
