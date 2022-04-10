@@ -32,3 +32,21 @@ mapvote true
 
 When SAPP loads these settings from init.txt, the map cycle system will kick in and automatically load the first entry in _mapcycle.txt_.
 As soon as SAPP executes the **mapvote true** command, SAPP will automatically disable the map cycle system; Now the server has loaded on a specific map, and the map vote system will kick in. It's a hacky way around this problem, but it works.
+
+----
+
+### Technical note on SAPP's built-in rand() function:
+
+_For some reason the maximum number is exclusive._
+
+When defining a maximum number, increment max by one:
+For example:
+
+```lua
+    local t = {"a", "b", "c"}
+
+    -- gurantees that "a", "b" or "c" are potential candidates for selection.
+    local i = rand(1,#t+1) -- min, max+1
+    
+    print(t[i])
+```
