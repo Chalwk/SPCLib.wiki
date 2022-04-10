@@ -35,10 +35,11 @@ As soon as SAPP executes the **mapvote true** command, SAPP will automatically d
 _For some reason the maximum number is exclusive._
 
 When defining a maximum number, increment it by one:
-For example:
-
 ```lua
-    local t = {"a", "b", "c"}
+    local t = {'a', 'b', 'c'}
     local i = rand(1, #t + 1)
-    print(t[i])
+    print(t[I])
+	--
+	-- guarantees that 'a', 'b', or 'c' are potential candidates.
+	--
 ```
