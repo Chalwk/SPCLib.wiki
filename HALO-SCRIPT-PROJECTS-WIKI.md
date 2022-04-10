@@ -65,10 +65,10 @@ local x = px
 local y = py
 local z = pz + z_off
 
--- Update player vector position:
-write_vector3d(dyn + 0x5C, x, y, z + 0.3)
+-- Update player vector position: (dyn = memory address of the player)
+write_vector3d(dyn + 0x5C, x, y, z)
 
--- Update player rotation:
+-- Update player rotation: (dyn = memory address of the player)
 write_vector3d(dyn + 0x74, math.cos(r), math.sin(r), 0)
 ```
 
