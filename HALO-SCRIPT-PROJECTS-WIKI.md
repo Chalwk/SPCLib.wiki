@@ -31,7 +31,7 @@ As soon as SAPP executes the **mapvote true** command, SAPP will automatically d
 
 ----
 
-### Technical note on SAPP's built-in rand() function:
+### Technical note on SAPPs built-in rand() function:
 _For some reason the maximum number is exclusive._
 
 When defining a maximum number, increment it by one:
@@ -43,7 +43,7 @@ print(t[i])
 -- This guarantees that i (1 thru #t) are potential candidates.
 ```
 
-### Technical note on SAPP's **write_vector3d()** function:
+### Technical note on SAPPs **write_vector3d()** function:
 Teleporting a vehicle with **write_vector3d()** can cause glitchy behaviour.
 Solution: (doesn't work 100% of the time):
 - Update the object's position vector as usual, but add a tiny bit of z-velocity. -0.025 should be enough.
@@ -52,3 +52,6 @@ Solution: (doesn't work 100% of the time):
 write_bit(object + 0x10, 0, 0)
 write_bit(object + 0x10, 5, 0)
 ```
+
+### Technical note on SAPPs **spawn_object()** function:
+If you're trying to spawn an object with a custom rotation, make sure the rotation property is in radians, not degrees.
