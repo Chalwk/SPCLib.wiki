@@ -60,9 +60,10 @@ If you're trying to spawn an object with a custom rotation, make sure the rotati
 If you want to assign tertiary and quaternary weapons without them dropping to the ground, you must delay these two assignments by a minimum of 250ms.
 
 ### Technical note on SAPPs **$pn** server variable:
-If you're trying to count the number of players online during event_leave, with get_var(0, '$pn), you have to manually deduct 1 from n.
-For example:
+If you're trying to count the number of players online during event_leave with get_var(0, '$pn), you have to manually deduct 1 from n.
+This is because get_var(0, '$pn) does not update immediately.
 
+For example:
 ```lua
 function OnQuit(P)
     local n = tonumber(get_var(0, "$pn")) - 1
