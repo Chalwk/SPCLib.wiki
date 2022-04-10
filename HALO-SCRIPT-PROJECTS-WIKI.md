@@ -75,6 +75,8 @@ write_vector3d(dyn + 0x74, math.cos(r), math.sin(r), 0)
 
 ### Technical note on 4-weapon assignments using SAPP:
 If you want to assign tertiary and quaternary weapons without them dropping to the ground, you must delay these two assignments by a minimum of 250ms.
+See [this script](https://github.com/Chalwk77/HALO-SCRIPT-PROJECTS/blob/master/Miscellaneous/4-weapons%20(example%20script).lua) to learn how.
+
 
 ### Technical note on SAPPs **$pn** server variable:
 If you're trying to count the number of players online during EVENT_LEAVE with get_var(0, '$pn), you have to manually deduct 1 from n.
