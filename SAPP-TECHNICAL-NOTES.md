@@ -15,7 +15,8 @@ The map vote format is: **map:variant:name:min:max**
 2). SAPPs map vote system will hang for 60 seconds and then select a random map from _mapvotes.txt_ when the server is booted. To prevent SAPP from hanging for 60 seconds, put **max_idle 1** in your init.txt file.
 
 To force the server to always start on a specific map, follow these steps:
-- Open _init.txt_ and paste the following: map name mode, for example, map ratrace MyCustomCTF
+- Open _init.txt_ and paste the following: **map name mode**
+For example: **map ratrace MyCustomCTF**
 
 ----
 
