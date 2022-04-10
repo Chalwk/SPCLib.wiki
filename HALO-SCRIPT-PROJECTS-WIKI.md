@@ -56,16 +56,33 @@ write_bit(object + 0x10, 5, 0)
 ### Technical note on SAPPs **spawn_object()** function:
 If you're trying to spawn an object with a custom rotation, make sure the rotation property is in radians, not degrees.
 
+### Technical note on custom spawn systems:
+If you are creating a custom spawn system, update the player's position vector during EVENT_PRESPAWN:
+```lua
+local r = pR      -- rotation in radians (not degrees)
+local z_off = 0.3 -- offset (in world units) to prevent them from falling thru the map.
+local x = px
+local y = py
+local z = pz + z_off
+
+-- Update player vector position:
+write_vector3d(dyn + 0x5C, x, y, z + 0.3)
+
+-- Update player rotation:
+write_vector3d(dyn + 0x74, math.cos(r), math.sin(r), 0)
+```
+
+
 ### Technical note on 4-weapon assignments using SAPP:
 If you want to assign tertiary and quaternary weapons without them dropping to the ground, you must delay these two assignments by a minimum of 250ms.
 
 ### Technical note on SAPPs **$pn** server variable:
-If you're trying to count the number of players online during event_leave with get_var(0, '$pn), you have to manually deduct 1 from n.
+If you're trying to count the number of players online during EVENT_LEAVE with get_var(0, '$pn), you have to manually deduct 1 from n.
 This is because get_var(0, '$pn) does not update immediately.
 
 For example:
 ```lua
-function OnQuit(P)
+function OnLeave(P)
     local n = tonumber(get_var(0, "$pn")) - 1
     print('Total Players: ' .. n)
 end
