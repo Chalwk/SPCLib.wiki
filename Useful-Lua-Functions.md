@@ -18,9 +18,27 @@ end
 -- RCON console-clear function. 
 -- Writes 25 blank lines to the rcon buffer.
 
+-- @param p (number) The memory address index of the player to affect.
 local function CLS(p)
     for _ = 1, 25 do
         rprint(p, " ")
+    end
+end
+```
+---
+```lua
+-- Send but exclude.
+-- Sends a message to everyone except player (n).
+
+-- @param str (string) The message to send.
+-- @param player_to_ignore (number) The memory address index of the player to ignore.
+local function SendExclude(str, player_to_ignore)
+    for i = 1, 16 do
+        if player_present(i) then
+            if (i ~= player_to_ignore) then
+                say(i, str) -- SAPP's say() function will write to the chat buffer.
+            end
+        end
     end
 end
 ```
