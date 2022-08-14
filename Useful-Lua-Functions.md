@@ -27,8 +27,7 @@ end
 ```
 ---
 ```lua
--- Send but exclude.
--- Sends a message to everyone except player (n).
+-- Send a message to everyone except player (n).
 
 -- @param str (string) The message to send.
 -- @param player_to_ignore (number) The memory address index of the player to ignore.
