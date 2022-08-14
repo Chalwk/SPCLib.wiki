@@ -13,10 +13,10 @@ local function StrSplit(s, d)
     return args
 end
 
--- Example usage: 
+-- Example usage:
 
 local content = "This is an example string."
-local t = StrSplit(content)
+local t = StrSplit(content, '%s')
 -- output: [table] {'this', 'is', 'an', 'example', 'string'}
 ```
 ---
