@@ -2,6 +2,12 @@
 -- String split function.
 -- Tableizer that returns an array of strings separated by the delimiter.
 
+-- Example usage: 
+
+local content = "This is an example string."
+local t = StrSplit(content)
+-- output: [table] {'this', 'is', 'an', 'example', 'string'}
+
 -- @param s (string) String to tokenize
 -- @param d (string) String delimiter
 -- @return table of strings
