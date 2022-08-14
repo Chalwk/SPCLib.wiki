@@ -7,7 +7,7 @@
 -- @return table of strings
 local function StrSplit(s, d)
     local args = {}
-    for arg in s:gmatch('([^' .. d.. ']+)') do
+    for arg in s:gmatch('([^' .. d .. ']+)') do
         args[#args + 1] = arg
     end
     return args
@@ -41,8 +41,8 @@ local function SendExclude(str, player_to_ignore)
     for i = 1, 16 do
         if player_present(i) then
             if (i ~= player_to_ignore) then
-		-- SAPP's say() function will write to the chat buffer.
-		-- Use rprint() if you want it to appear in rcon.
+                -- SAPP's say() function will write to the chat buffer.
+                -- Use rprint() if you want it to appear in rcon.
                 say(i, str)
             end
         end
