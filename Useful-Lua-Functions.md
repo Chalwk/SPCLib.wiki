@@ -37,7 +37,7 @@ local function SendExclude(str, player_to_ignore)
             if (i ~= player_to_ignore) then
 		-- SAPP's say() function will write to the chat buffer.
 		-- Use rprint() if you want it to appear in rcon.
-                say(i, str) -- SAPP's say() function will write to the chat buffer.
+                say(i, str)
             end
         end
     end
