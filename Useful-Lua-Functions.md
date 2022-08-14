@@ -4,6 +4,7 @@
 
 -- @param s (string) String to tokenize
 -- @param d (string) String delimiter
+-- @return table of strings
 local function StrSplit(s, d)
     local args = {}
     for arg in s:gmatch('([^' .. d.. ']+)') do
