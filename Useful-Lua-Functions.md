@@ -13,3 +13,14 @@ local function StrSplit(s, d)
     return args
 end
 ```
+---
+```lua
+-- RCON console-clear function. 
+-- Writes 25 blank lines to the rcon buffer.
+
+local function CLS(p)
+    for _ = 1, 25 do
+        rprint(p, " ")
+    end
+end
+```
