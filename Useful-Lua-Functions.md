@@ -38,14 +38,25 @@ end
 -- @param str (string) The message to send.
 -- @param player_to_ignore (number) The memory address index of the player to ignore.
 local function SendExclude(str, player_to_ignore)
-    for i = 1, 16 do
-        if player_present(i) then
-            if (i ~= player_to_ignore) then
-                -- SAPP's say() function will write to the chat buffer.
-                -- Use rprint() if you want it to appear in rcon.
-                say(i, str)
-            end
-        end
+  for i = 1, 16 do
+    if player_present(i) then
+      if (i ~= player_to_ignore) then
+        -- SAPP's say() function will write to the chat buffer.
+        -- Use rprint() if you want it to appear in rcon.
+        say(i, str)
+      end
     end
+  end
+end
+```
+---
+```lua
+-- Returns player invisibility state.
+
+-- @param player (number) player index.
+-- @return invisibility state (number | 1 = true, 0 = false)
+local function IsInvisible(player)
+    local dyn = get_dynamic_player(player)
+    return (dyn ~= 0 and read_float(dyn + 0x37C) == 1) 
 end
 ```
