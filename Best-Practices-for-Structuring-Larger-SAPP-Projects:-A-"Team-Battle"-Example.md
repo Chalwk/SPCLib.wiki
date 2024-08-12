@@ -1,5 +1,3 @@
-# Best Practices for Structuring Larger SAPP Projects: A "Team Battle" Example
-
 To maintain clean, readable, and modular code in (large) SAPP Lua script projects, I use the following organization and
 structuring practices.
 
