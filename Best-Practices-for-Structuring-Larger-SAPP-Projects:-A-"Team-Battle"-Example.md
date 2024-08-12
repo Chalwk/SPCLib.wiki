@@ -63,25 +63,49 @@ return event
 -- Inside Team-Battle.lua
 api_version = '1.12.0.0'
 
+-- This function loads the script files specified in the 'dependencies' table and sets up the necessary metatables
+-- for inheritance. It iterates through the 'dependencies' table, loads each file, and updates the 's' variable
+-- using metatables to enable inheritance between the loaded scripts.
 function config:loadDependencies()
     local s = self
+    -- Store the 'config' table in a local variable 's'
+    -- Iterate over the 'dependencies' table
     for path, t in pairs(self.dependencies) do
+        -- For each path-table pair, iterate over the list of files
         for _, file in pairs(t) do
+            -- Load and execute the script file
             local f = loadfile(path .. file .. '.lua')()
+
+            -- Set the metatable for the 's' variable, with its '__index' field pointing to the loaded script 'f'
             setmetatable(s, { __index = f })
+
+            -- Update the 's' variable to point to the loaded script 'f' for the next iteration
             s = f
         end
     end
 end
 
+
+-- This function serves as the entry point for the script when it's loaded by SAPP. 
+-- It calls the 'loadDependencies' function from the 'config' table to load and link the required scripts
+-- and registers a callback function 'OnPlayerJoin' that will be executed when a player joins the server.
 function OnScriptLoad()
+    -- Call the 'loadDependencies' function from the 'config' table to load and set up the script dependencies
     config:loadDependencies()
+
+    -- Register the 'OnPlayerJoin' function as a callback for the 'EVENT_JOIN' event, which is triggered when a player joins the server
     register_callback(cb['EVENT_JOIN'], 'OnPlayerJoin')
 end
 
+
+-- This function is a callback triggered when a player joins the server, as registered in the 'OnScriptLoad' function.
+-- It receives an 'args' table containing information about the joining player and passes it to the 'OnPlayerJoin' function
+-- from the 'config' table, which handles the actual logic for processing player joins.
 function OnPlayerJoin(args)
+    -- Call the 'OnPlayerJoin' function from the 'config' table, passing the 'args' table with player join information
     config:OnPlayerJoin(args)
 end
+
 ```
 
 ### Step 4: Create a Dedicated Settings File (settings.lua)
