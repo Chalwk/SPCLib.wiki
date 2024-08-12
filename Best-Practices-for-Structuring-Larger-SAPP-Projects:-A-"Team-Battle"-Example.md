@@ -1,11 +1,24 @@
 To maintain clean, readable, and modular code in (large) SAPP Lua script projects, I use the following organization and
 structuring practices.
 
-### Step 1: Project Configuration Table (Team-Battle.lua)
+### Step 1: Creating the project folder
 
-1. Create a file named after the project (e.g., `Team-Battle.lua`) to hold the main configuration. This is the file that will go into SAPP's `lua` folder.
+1. Create a folder with a descriptive name for the project (e.g., `TeamBattle`) in the `root` directory of the server (
+   same location as sapp.dll)
+2. Inside the project folder, create a subfolder called `events`.
+
+### Step 2: Project Configuration Table (Team-Battle.lua)
+
+1. Create a file named after the project (e.g., `Team-Battle.lua`) to hold the main configuration. This is the file that
+   will go into SAPP's `lua` folder.
 2. Define a local table named `config` containing project settings and attributes.
 3. Include a dependencies table within the `config` table to specify script files to be loaded by the main Lua script.
+
+**Important Note:**
+> Event-specific script files should be named according to the event they handle and placed within the
+> ./TeamBattle/events/ directory.
+> This is important because the file names in the dependencies table in Team-Battle.lua must match the event names used
+> for registering callbacks. More on this in the next step.
 
 **Code Example**
 
@@ -16,124 +29,126 @@ structuring practices.
 -- It contains a 'dependencies' field which is a dictionary of paths to arrays of script file names that need to be loaded
 -- and connected together using metatables for inheritance and code organization.
 local config = {
+
     -- The 'dependencies' dictionary holds the project's script dependencies, organized by path and file names
     dependencies = {
         -- The './TeamBattle/' path contains a 'settings' script dependency
         ['./TeamBattle/'] = { 'settings' },
         -- The './TeamBattle/events/' path contains multiple event-related script dependencies
         ['./TeamBattle/events/'] = {
-            'on_join',  -- A script dependency related to handling player join events
+            'on_join', -- A script dependency related to handling player join events
             'on_leave', -- A script dependency related to handling player leave events
-            'on_tick',  -- A script dependency related to handling server tick events
+            'on_tick', -- A script dependency related to handling server tick events
         },
         -- The './TeamBattle/util/' path contains a 'file_io' script dependency
         ['./TeamBattle/util/'] = {
-            'file_io',  -- A script dependency for handling file input/output operations
+            'file_io', -- A script dependency for handling file input/output operations
         }
-    }
+    },
+
+    -- Additional project-wide settings and configurations can be added here.
+    -- However, it's recommended to use a separate 'settings.lua' file for user-configurable parameters,
+    -- especially for larger projects.
+    -- For example:
+    teamSize = 4,
+    gameDuration = 10, -- minutes
+    -- ...
 }
 
 ```
 
-### Step 2: Separate Event-Specific Files (e.g., on_join.lua)
+### Step 3: Separate Event-Specific Files (e.g., on_join.lua)
 
-1. Create a subfolder called `events` within the `TeamBattle` directory to store event-specific files.
-2. Use a local table, such as `event`, to contain event handler functions in each file.
-3. Return the `event` table at the end of the file to allow the main Lua script to access and register event handlers.
+1. For each event-specific file, create a local table, such as `event`, to contain event handler functions.
+3. Implement the event handler function with the same name as the table itself (e.g., `on_join` for the `event:on_join`
+   function).
+4. At the bottom of each event-specific file, use `register_callback(cb['EVENT_NAME'], 'function_name')` to attach the
+   event handler function to the appropriate event. Replace `EVENT_NAME` with the actual event name (
+   e.g., '`EVENT_JOIN`') and `function_name` with the name of the function you've defined (e.g., '`on_join`'). Ensure
+   that the function name matches the table name and the event file name.
 
 **Code Example**
 
 ```lua
 -- Inside on_join.lua
 
+-- Define a local table named after the event file (e.g., 'on_join')
 local event = {}
 
-function event:OnPlayerJoin(playerId)
+-- Implement the event handler function with the same name as the table (e.g., 'on_join')
+function event:on_join(playerId)
     -- Handle player join event
 end
 
-return event
+-- Attach the on_join function to the EVENT_JOIN event
+-- Make sure the function name matches the table name and the event file name (e.g., 'on_join')
+register_callback(cb['EVENT_JOIN'], 'on_join')
+
+-- Return the event table (e.g., 'on_join')
+return on_join
+
 ```
 
-### Step 3: Global Event Registration and Dependency Loading (Team-Battle.lua)
+### Step 3: Dependency Loading (Team-Battle.lua)
 
-1. Define global event handler functions and register them with SAPP's event system using the `register_callback`
-   function within the `OnScriptLoad` function.
-2. Call the `loadDependencies` function within the `OnScriptLoad` function to load files and set up inheritance.
-3. Implement the `loadDependencies` function to load the script files specified in the `dependencies` table and set up
-   the necessary metatables for inheritance.
-
-**Code Example**
+- Implement the loadDependencies function within the config table to load the script files specified in the dependencies
+  table and set up the necessary metatables for inheritance.
+    - Store the `config` table in a local variable `s` for later use.
+    - Iterate through each path and its associated table of files in the `dependencies` table.
+    - For each file, load and execute the file using `loadfile(path .. file .. '.lua')()`.
+    - Set the metatable for the `s` variable, where `__index` refers to the loaded file's functions
+      using `setmetatable(s, { __index = f })`.
+    - Update the `s` variable to the loaded file's functions with `s = f`.
+    - Check if the file path contains `/events/`. If found, create a global function that calls the function with the
+      same name in the loaded file, passing self and any additional arguments
+      using `_G[file] = path:find('/events/') and function(...) return f[file](self, ...) end or nil`.
+- Implement the `OnScriptLoad` function:
+    - Call the `loadDependencies` function from the `config` table to load and set up the script dependencies
+      with `config:loadDependencies()`.
 
 ```lua
 -- Inside Team-Battle.lua
-
 api_version = '1.12.0.0'
+local config = {
+    dependencies = {
+        ['./TeamBattle/'] = { 'settings' },
+        ['./TeamBattle/events/'] = {
+            'on_join',
+            'on_leave',
+            'on_tick',
+        },
+        ['./TeamBattle/util/'] = {
+            'file_io',
+        }
+    }
+}
 
--- This function loads the script files specified in the 'dependencies' table and sets up the necessary metatables
--- for inheritance. It iterates through the 'dependencies' table, loads each file, and updates the 's' variable
--- using metatables to enable inheritance between the loaded scripts.
+-- Implement the loadDependencies function within the config table
 function config:loadDependencies()
     local s = self
-    -- Store the 'config' table in a local variable 's'
-    -- Iterate over the 'dependencies' table
     for path, t in pairs(self.dependencies) do
-        -- For each path-table pair, iterate over the list of files
         for _, file in pairs(t) do
-            -- Load and execute the script file
             local f = loadfile(path .. file .. '.lua')()
 
-            -- Set the metatable for the 's' variable, with its '__index' field pointing to the loaded script 'f'
             setmetatable(s, { __index = f })
-
-            -- Update the 's' variable to point to the loaded script 'f' for the next iteration
             s = f
+
+            _G[file] = path:find('/events/') and function(...)
+                return f[file](self, ...)
+            end or nil
         end
     end
 end
 
-
+-- Implement the OnScriptLoad function.
 -- This function serves as the entry point for the script when it's loaded by SAPP. 
--- It calls the 'loadDependencies' function from the 'config' table to load and link the required scripts
--- and registers a callback function 'OnPlayerJoin' that will be executed when a player joins the server.
 function OnScriptLoad()
-    -- Call the 'loadDependencies' function from the 'config' table to load and set up the script dependencies
+    -- Call the loadDependencies function from the config table to load and set up the script dependencies
     config:loadDependencies()
-
-    -- Register the 'OnPlayerJoin' function as a callback for the 'EVENT_JOIN' event, which is triggered when a player joins the server
-    register_callback(cb['EVENT_JOIN'], 'OnPlayerJoin')
 end
-
-
--- This function is a callback triggered when a player joins the server, as registered in the 'OnScriptLoad' function.
--- It receives a 'playerId' (slot number, 1-16) and passes it to the 'OnPlayerJoin' function
--- from the 'config' table, which handles the actual logic for processing player joins.
-function OnPlayerJoin(playerId)
-    -- Call the 'OnPlayerJoin' function from the 'config' table, passing the 'playerId' argument to it.
-    config:OnPlayerJoin(playerId)
-end
-
 ```
 
-### Step 4: Create a Dedicated Settings File (settings.lua)
-
-1. Create a separate file, `settings.lua`, in the root directory of the project folder (`TeamBattle`) for
-   user-configurable parameters.
-2. Return a table containing the settings.
-
-**Code Example**
-
-```lua
--- Inside settings.lua
-
-return {
-    teamSize = 4,
-    gameDuration = 10, -- minutes
-    -- ...
-}
-```
-
-### Step 5: Organize Files Logically
+### Step 4: Organize Files Logically
 
 Organize your project files into logical folders and subfolders for clarity. Use descriptive names for files and folders
 to make navigation easier for developers. Ensure file `dependencies` are clearly indicated in the dependencies table
