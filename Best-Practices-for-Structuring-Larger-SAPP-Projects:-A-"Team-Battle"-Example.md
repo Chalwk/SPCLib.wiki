@@ -9,14 +9,14 @@ structuring practices.
 ### Step 2: Project Configuration Table (Team-Battle.lua)
 
 1. Create a file named after the project (e.g., `Team-Battle.lua`) to hold the main configuration.
-<br>This is the file that will go into SAPP's `lua` folder.
+   <br>This is the file that will go into SAPP's `lua` folder.
 2. Define a local table named `config` containing project settings and attributes.
 3. Include a dependencies table within the `config` table to specify script files to be loaded by the main Lua script.
 
 **Important Note:**
 > Event-specific script files should be named according to the event they handle and placed within<br>
 > the ./TeamBattle/events/ directory. This is important because the file names in the dependencies table<br> in Team-Battle.lua must match the event names used for registering callbacks.
-> 
+>
 > More on this in the next step.
 
 **Code Example**
@@ -191,7 +191,7 @@ guidelines:
    script. This helps developers understand the project structure and functionality without having to dig through the
    code.
 
-### Step 7: Version Control
+### 2: Version Control
 
 Using version control systems like Git is essential for managing and tracking changes to your project. Here's how to get
 started:
@@ -205,7 +205,7 @@ started:
 5. **Remote Repositories**: Set up a remote repository (e.g., on GitHub) to collaborate with others and keep your code
    safe.
 
-### Step 8: Testing and Debugging
+### 3: Testing and Debugging
 
 Effective testing and debugging are crucial for maintaining code quality and catching issues early in development.
 Consider these strategies:
