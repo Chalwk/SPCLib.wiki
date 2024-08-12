@@ -14,19 +14,27 @@ structuring practices.
 ```lua
 -- Inside Team-Battle.lua
 
+-- This 'config' table holds project-wide settings and configurations, including script dependencies.
+-- It contains a 'dependencies' field which is a dictionary of paths to arrays of script file names that need to be loaded
+-- and connected together using metatables for inheritance and code organization.
 local config = {
+    -- The 'dependencies' dictionary holds the project's script dependencies, organized by path and file names
     dependencies = {
+        -- The './TeamBattle/' path contains a 'settings' script dependency
         ['./TeamBattle/'] = { 'settings' },
+        -- The './TeamBattle/events/' path contains multiple event-related script dependencies
         ['./TeamBattle/events/'] = {
-            'on_join',
-            'on_leave',
-            'on_tick',
+            'on_join',  -- A script dependency related to handling player join events
+            'on_leave', -- A script dependency related to handling player leave events
+            'on_tick',  -- A script dependency related to handling server tick events
         },
+        -- The './TeamBattle/util/' path contains a 'file_io' script dependency
         ['./TeamBattle/util/'] = {
-            'file_io',
+            'file_io',  -- A script dependency for handling file input/output operations
         }
     }
 }
+
 ```
 
 ### Step 2: Separate Event-Specific Files (e.g., on_join.lua)
@@ -61,6 +69,7 @@ return event
 
 ```lua
 -- Inside Team-Battle.lua
+
 api_version = '1.12.0.0'
 
 -- This function loads the script files specified in the 'dependencies' table and sets up the necessary metatables
