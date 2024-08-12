@@ -3,14 +3,12 @@ structuring practices.
 
 ### Step 1: Creating the project folder
 
-1. Create a folder with a descriptive name for the project (e.g., `TeamBattle`) in the `root` directory of the server (
-   same location as sapp.dll)
+1. Create a folder with a descriptive name for the project (e.g., `TeamBattle`) in the `root` directory of the server (same location as sapp.dll)
 2. Inside the project folder, create a subfolder called `events`.
 
 ### Step 2: Project Configuration Table (Team-Battle.lua)
 
-1. Create a file named after the project (e.g., `Team-Battle.lua`) to hold the main configuration. This is the file that
-   will go into SAPP's `lua` folder.
+1. Create a file named after the project (e.g., `Team-Battle.lua`) to hold the main configuration. This is the file that will go into SAPP's `lua` folder.
 2. Define a local table named `config` containing project settings and attributes.
 3. Include a dependencies table within the `config` table to specify script files to be loaded by the main Lua script.
 
@@ -60,9 +58,9 @@ local config = {
 ### Step 3: Separate Event-Specific Files (e.g., on_join.lua)
 
 1. For each event-specific file, create a local table, such as `event`, to contain event handler functions.
-3. Implement the event handler function with the same name as the table itself (e.g., `on_join` for the `event:on_join`
+2. Implement the event handler function with the same name as the table itself (e.g., `on_join` for the `event:on_join`
    function).
-4. At the bottom of each event-specific file, use `register_callback(cb['EVENT_NAME'], 'function_name')` to attach the
+3. At the bottom of each event-specific file, use `register_callback(cb['EVENT_NAME'], 'function_name')` to attach the
    event handler function to the appropriate event. Replace `EVENT_NAME` with the actual event name (
    e.g., '`EVENT_JOIN`') and `function_name` with the name of the function you've defined (e.g., '`on_join`'). Ensure
    that the function name matches the table name and the event file name.
@@ -96,8 +94,7 @@ return on_join
     - Store the `config` table in a local variable `s` for later use.
     - Iterate through each path and its associated table of files in the `dependencies` table.
     - For each file, load and execute the file using `loadfile(path .. file .. '.lua')()`.
-    - Set the metatable for the `s` variable, where `__index` refers to the loaded file's functions
-      using `setmetatable(s, { __index = f })`.
+    - Set the metatable for the `s` variable, where `__index` refers to the loaded file's functions using `setmetatable(s, { __index = f })`.
     - Update the `s` variable to the loaded file's functions with `s = f`.
     - Check if the file path contains `/events/`. If found, create a global function that calls the function with the
       same name in the loaded file, passing self and any additional arguments
@@ -125,15 +122,28 @@ local config = {
 
 -- Implement the loadDependencies function within the config table
 function config:loadDependencies()
+    -- Store the 'config' table in a local variable 's'
     local s = self
+
+    -- Iterate through each path and its associated table of files in self.dependencies
     for path, t in pairs(self.dependencies) do
+
+        -- Iterate through each file in the current table
         for _, file in pairs(t) do
+
+            -- Load the file and execute it
             local f = loadfile(path .. file .. '.lua')()
 
+            -- Set the metatable for the s variable, where __index refers to the loaded file's functions
             setmetatable(s, { __index = f })
+
+            -- Assign s to the loaded file's functions
             s = f
 
+            -- Check if the file path contains '/events/'
             _G[file] = path:find('/events/') and function(...)
+                -- If found, create a global function that calls the function with the same name 
+                -- in the loaded file, passing self and any additional arguments
                 return f[file](self, ...)
             end or nil
         end
