@@ -106,11 +106,11 @@ end
 
 
 -- This function is a callback triggered when a player joins the server, as registered in the 'OnScriptLoad' function.
--- It receives an 'args' table containing information about the joining player and passes it to the 'OnPlayerJoin' function
+-- It receives a 'playerId' (slot number, 1-16) and passes it to the 'OnPlayerJoin' function
 -- from the 'config' table, which handles the actual logic for processing player joins.
-function OnPlayerJoin(args)
-    -- Call the 'OnPlayerJoin' function from the 'config' table, passing the 'args' table with player join information
-    config:OnPlayerJoin(args)
+function OnPlayerJoin(playerId)
+    -- Call the 'OnPlayerJoin' function from the 'config' table, passing the 'playerId' argument to it.
+    config:OnPlayerJoin(playerId)
 end
 
 ```
