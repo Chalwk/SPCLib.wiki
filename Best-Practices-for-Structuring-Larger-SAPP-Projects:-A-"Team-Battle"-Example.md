@@ -8,15 +8,16 @@ structuring practices.
 
 ### Step 2: Project Configuration Table (Team-Battle.lua)
 
-1. Create a file named after the project (e.g., `Team-Battle.lua`) to hold the main configuration. This is the file that will go into SAPP's `lua` folder.
+1. Create a file named after the project (e.g., `Team-Battle.lua`) to hold the main configuration.
+<br>This is the file that will go into SAPP's `lua` folder.
 2. Define a local table named `config` containing project settings and attributes.
 3. Include a dependencies table within the `config` table to specify script files to be loaded by the main Lua script.
 
 **Important Note:**
-> Event-specific script files should be named according to the event they handle and placed within the
-> ./TeamBattle/events/ directory.
-> This is important because the file names in the dependencies table in Team-Battle.lua must match the event names used
-> for registering callbacks. More on this in the next step.
+> Event-specific script files should be named according to the event they handle and placed within<br>
+> the ./TeamBattle/events/ directory. This is important because the file names in the dependencies table<br> in Team-Battle.lua must match the event names used for registering callbacks.
+> 
+> More on this in the next step.
 
 **Code Example**
 
@@ -24,8 +25,8 @@ structuring practices.
 -- Inside Team-Battle.lua
 
 -- This 'config' table holds project-wide settings and configurations, including script dependencies.
--- It contains a 'dependencies' field which is a dictionary of paths to arrays of script file names that need to be loaded
--- and connected together using metatables for inheritance and code organization.
+-- It contains a 'dependencies' field which is a dictionary of paths to arrays of script file names
+-- that need to be loaded and connected together using metatables for inheritance and code organization.
 local config = {
 
     -- The 'dependencies' dictionary holds the project's script dependencies, organized by path and file names
@@ -58,12 +59,12 @@ local config = {
 ### Step 3: Separate Event-Specific Files (e.g., on_join.lua)
 
 1. For each event-specific file, create a local table, such as `event`, to contain event handler functions.
-2. Implement the event handler function with the same name as the table itself (e.g., `on_join` for the `event:on_join`
-   function).
+2. Implement the event handler function with the same name as the table itself
+   <br>(e.g., `on_join` for the `event:on_join` function).
 3. At the bottom of each event-specific file, use `register_callback(cb['EVENT_NAME'], 'function_name')` to attach the
-   event handler function to the appropriate event. Replace `EVENT_NAME` with the actual event name (
-   e.g., '`EVENT_JOIN`') and `function_name` with the name of the function you've defined (e.g., '`on_join`'). Ensure
-   that the function name matches the table name and the event file name.
+   <br>event handler function to the appropriate event. Replace `EVENT_NAME` with the actual event name
+   <br>(e.g., '`EVENT_JOIN`') and `function_name` with the name of the function you've defined (e.g., '`on_join`').
+   <br>Ensure that the function name matches the table name and the event file name.
 
 **Code Example**
 
@@ -87,7 +88,7 @@ return on_join
 
 ```
 
-### Step 3: Dependency Loading (Team-Battle.lua)
+### Step 4: Dependency Loading (Team-Battle.lua)
 
 - Implement the loadDependencies function within the config table to load the script files specified in the dependencies
   table and set up the necessary metatables for inheritance.
