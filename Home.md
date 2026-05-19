@@ -1,4 +1,4 @@
-If you're seeing this, please go to the [main page](https://github.com/Chalwk/SPCLib) or visit my Halo-related blogs:
+[![SPCLib Home](https://img.shields.io/badge/SPCLib-Home%20Page-24292f?style=flat&logo=github)](https://github.com/Chalwk/SPCLib)
 
 | Resource                                                                                                                          | Description                                                                                                                                        |
 | --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
